@@ -8,7 +8,7 @@ Metode: 1 folder = 1 materi, jalankan dulu, baca kode, tanya, kerjakan tantangan
 | # | Materi | Status | Tanggal selesai |
 |---|--------|--------|-----------------|
 | 01 | hello: package, import, func main, modul, flag | selesai | 2026-12-16 |
-| 02 | variabel, tipe data, konstanta, zero value | belum | |
+| 02 | variabel, tipe data, konstanta, zero value | selesai | 2026-12-16 |
 | 03 | control flow: if, for, switch | belum | |
 | 04 | function: multiple return, error sebagai nilai | belum | |
 | 05 | slice dan map | belum | |
@@ -26,6 +26,7 @@ Metode: 1 folder = 1 materi, jalankan dulu, baca kode, tanya, kerjakan tantangan
 ## Yang sudah paham
 
 - **01 hello:** struktur program (`package main`, `func main`), import, function dengan tipe setelah nama, `:=` vs `var`, huruf besar = exported. `flag.String` mengembalikan pointer (`*string`) yang diisi saat `flag.Parse()`, nilainya diambil dengan `*nama`.
+- **02 variabel & tipe:** zero value (`0`, `""`, `false`, `nil`), tiga cara deklarasi, variabel tak terpakai = error, konversi tipe harus eksplisit, `7/2` = 3 (integer), overflow wrap diam-diam, `len` string = byte (rune = karakter), `iota` untuk enum/satuan, shadowing dengan `:=` di blok baru.
 
 ## Yang masih ragu / perlu diulang
 
