@@ -1,0 +1,37 @@
+# Progress Belajar Golang
+
+Latar belakang: sudah bisa backend (NestJS, Node, Laravel). Fokus: backend/API di Go.
+Metode: 1 folder = 1 materi, jalankan dulu, baca kode, tanya, kerjakan tantangan, baru lanjut.
+
+## Daftar materi
+
+| # | Materi | Status | Tanggal selesai |
+|---|--------|--------|-----------------|
+| 01 | hello: package, import, func main, modul, flag | selesai | 2026-12-16 |
+| 02 | variabel, tipe data, konstanta, zero value | belum | |
+| 03 | control flow: if, for, switch | belum | |
+| 04 | function: multiple return, error sebagai nilai | belum | |
+| 05 | slice dan map | belum | |
+| 06 | struct dan method | belum | |
+| 07 | interface | belum | |
+| 08 | error handling: wrap, custom error | belum | |
+| 09 | pointer | belum | |
+| 10 | goroutine dan channel | belum | |
+| 11 | testing | belum | |
+| 12 | HTTP server (net/http) | belum | |
+| 13 | JSON dan file | belum | |
+| 14 | database (Postgres) | belum | |
+| 15 | project akhir: REST API | belum | |
+
+## Yang sudah paham
+
+- **01 hello:** struktur program (`package main`, `func main`), import, function dengan tipe setelah nama, `:=` vs `var`, huruf besar = exported. `flag.String` mengembalikan pointer (`*string`) yang diisi saat `flag.Parse()`, nilainya diambil dengan `*nama`.
+
+## Yang masih ragu / perlu diulang
+
+(diisi saat ada konsep yang belum nempel)
+
+## Catatan tanya-jawab penting
+
+- **Kenapa `flag.String` pakai `*nama`?** Ia mengembalikan alamat ("kotak") berisi nilai default. `flag.Parse()` mengisi kotak itu dari argumen, `*nama` membuka isinya. Kalau mengembalikan string biasa, kita hanya dapat salinan yang tidak ikut berubah.
+- **`&x` dan `*p`:** `&x` = alamat x, `*p` = isi yang ditunjuk p. Di Go semua nilai disalin saat dioper, jadi pointer dipakai agar function bisa mengubah aslinya. Pointer `nil` yang di-deref = panic. Dibahas penuh di materi 09.

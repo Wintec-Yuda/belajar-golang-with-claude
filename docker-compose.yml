@@ -1,0 +1,12 @@
+services:
+  go:
+    build: .
+    working_dir: /app
+    volumes:
+      - .:/app                      # kode di laptop = kode di container
+      - go-mod-cache:/go/pkg/mod    # cache modul supaya tidak download ulang
+    tty: true
+    stdin_open: true
+
+volumes:
+  go-mod-cache:

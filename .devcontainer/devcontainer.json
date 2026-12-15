@@ -1,0 +1,15 @@
+{
+  "name": "Belajar Golang",
+  "dockerComposeFile": ["../docker-compose.yml"],
+  "service": "go",
+  "workspaceFolder": "/app",
+  "customizations": {
+    "vscode": {
+      "extensions": ["golang.go"],
+      "settings": {
+        "go.toolsManagement.autoUpdate": true,
+        "editor.formatOnSave": true
+      }
+    }
+  }
+}
