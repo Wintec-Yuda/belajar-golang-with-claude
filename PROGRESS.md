@@ -9,7 +9,7 @@ Metode: 1 folder = 1 materi, jalankan dulu, baca kode, tanya, kerjakan tantangan
 |---|--------|--------|-----------------|
 | 01 | hello: package, import, func main, modul, flag | selesai | 2026-12-16 |
 | 02 | variabel, tipe data, konstanta, zero value | selesai | 2026-12-16 |
-| 03 | control flow: if, for, switch | belum | |
+| 03 | control flow: if, for, switch | selesai | 2026-12-17 |
 | 04 | function: multiple return, error sebagai nilai | belum | |
 | 05 | slice dan map | belum | |
 | 06 | struct dan method | belum | |
@@ -27,6 +27,7 @@ Metode: 1 folder = 1 materi, jalankan dulu, baca kode, tanya, kerjakan tantangan
 
 - **01 hello:** struktur program (`package main`, `func main`), import, function dengan tipe setelah nama, `:=` vs `var`, huruf besar = exported. `flag.String` mengembalikan pointer (`*string`) yang diisi saat `flag.Parse()`, nilainya diambil dengan `*nama`.
 - **02 variabel & tipe:** zero value (`0`, `""`, `false`, `nil`), tiga cara deklarasi, variabel tak terpakai = error, konversi tipe harus eksplisit, `7/2` = 3 (integer), overflow wrap diam-diam, `len` string = byte (rune = karakter), `iota` untuk enum/satuan, shadowing dengan `:=` di blok baru.
+- **03 control flow:** `if` tanpa kurung (kondisi harus boolean), `if` dengan statement awal, hanya ada `for` (klasik, while, tanpa akhir, range), `switch` otomatis berhenti (`fallthrough` untuk lanjut), switch tanpa ekspresi, label untuk `break` loop bersarang, tidak ada ternary.
 
 ## Yang masih ragu / perlu diulang
 
