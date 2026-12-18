@@ -11,7 +11,7 @@ Metode: 1 folder = 1 materi, jalankan dulu, baca kode, tanya, kerjakan tantangan
 | 02 | variabel, tipe data, konstanta, zero value | selesai | 2026-12-16 |
 | 03 | control flow: if, for, switch | selesai | 2026-12-17 |
 | 04 | function: multiple return, error sebagai nilai | selesai | 2026-12-17 |
-| 05 | slice dan map | belum | |
+| 05 | slice dan map | sedang | |
 | 06 | struct dan method | belum | |
 | 07 | interface | belum | |
 | 08 | error handling: wrap, custom error | belum | |
