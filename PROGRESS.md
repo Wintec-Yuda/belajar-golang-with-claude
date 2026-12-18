@@ -14,7 +14,7 @@ Metode: 1 folder = 1 materi, jalankan dulu, baca kode, tanya, kerjakan tantangan
 | 05 | slice dan map | selesai | 2026-12-19 |
 | 06 | struct dan method | selesai | 2026-12-19 |
 | 07 | interface | selesai | 2026-12-19 |
-| 08 | error handling: wrap, custom error | belum | |
+| 08 | error handling: wrap, custom error | selesai | 2026-12-19 |
 | 09 | pointer | belum | |
 | 10 | goroutine dan channel | belum | |
 | 11 | testing | belum | |
@@ -32,6 +32,7 @@ Metode: 1 folder = 1 materi, jalankan dulu, baca kode, tanya, kerjakan tantangan
 - **05 slice & map:** array disalin penuh, slice = jendela ke array (`len`/`cap`), `s = append(s, x)` wajib ditampung, `s[a:b]` berbagi memori (pakai `slices.Clone` untuk salinan), package `slices`, map dengan comma ok, urutan iterasi map acak, nil map panic saat ditulis.
 - **06 struct & method:** struct dan zero value, `NewXxx` sebagai constructor (`(*T, error)`), value receiver (salinan, baca saja) vs pointer receiver (mengubah aslinya), `range` menyalin struct, elemen map tidak bisa diubah langsung, `String()` dipanggil otomatis oleh `fmt`, embedding sebagai pengganti `extends`, struct tag untuk JSON.
 - **07 interface:** dipenuhi implisit (tanpa `implements`), polimorfisme lewat `[]Interface`, type assertion `v, ok := x.(T)` dan type switch, `error` adalah interface (`Error() string`), interface untuk menukar implementasi (asli vs palsu untuk testing), pointer receiver hanya dimiliki `*T`, interface kecil seperti `io.Writer`, interface berisi nil pointer != `nil`.
+- **08 error handling:** sentinel error, tipe error khusus, tipe pembungkus dengan `Unwrap`, `fmt.Errorf("...: %w")` menjaga rantai (`%v` memutusnya), `errors.Is` / `errors.As` / `errors.Join`, tambah konteks di tiap lapisan dan terjemahkan error di satu tempat, jangan log lalu return, `panic`/`recover` hanya untuk kondisi tak terpulihkan, jebakan typed nil (kembalikan `nil` literal).
 
 ## Yang masih ragu / perlu diulang
 
