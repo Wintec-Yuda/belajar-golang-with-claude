@@ -13,7 +13,7 @@ Metode: 1 folder = 1 materi, jalankan dulu, baca kode, tanya, kerjakan tantangan
 | 04 | function: multiple return, error sebagai nilai | selesai | 2026-12-17 |
 | 05 | slice dan map | selesai | 2026-12-19 |
 | 06 | struct dan method | selesai | 2026-12-19 |
-| 07 | interface | belum | |
+| 07 | interface | selesai | 2026-12-19 |
 | 08 | error handling: wrap, custom error | belum | |
 | 09 | pointer | belum | |
 | 10 | goroutine dan channel | belum | |
@@ -31,6 +31,7 @@ Metode: 1 folder = 1 materi, jalankan dulu, baca kode, tanya, kerjakan tantangan
 - **04 function & error:** multiple return, named return, `error` sebagai return terakhir (hanya untuk function yang bisa gagal), `errors.New` / `fmt.Errorf` + `%w` / `errors.Is`, variadic, function sebagai nilai, closure, `defer` (LIFO).
 - **05 slice & map:** array disalin penuh, slice = jendela ke array (`len`/`cap`), `s = append(s, x)` wajib ditampung, `s[a:b]` berbagi memori (pakai `slices.Clone` untuk salinan), package `slices`, map dengan comma ok, urutan iterasi map acak, nil map panic saat ditulis.
 - **06 struct & method:** struct dan zero value, `NewXxx` sebagai constructor (`(*T, error)`), value receiver (salinan, baca saja) vs pointer receiver (mengubah aslinya), `range` menyalin struct, elemen map tidak bisa diubah langsung, `String()` dipanggil otomatis oleh `fmt`, embedding sebagai pengganti `extends`, struct tag untuk JSON.
+- **07 interface:** dipenuhi implisit (tanpa `implements`), polimorfisme lewat `[]Interface`, type assertion `v, ok := x.(T)` dan type switch, `error` adalah interface (`Error() string`), interface untuk menukar implementasi (asli vs palsu untuk testing), pointer receiver hanya dimiliki `*T`, interface kecil seperti `io.Writer`, interface berisi nil pointer != `nil`.
 
 ## Yang masih ragu / perlu diulang
 
