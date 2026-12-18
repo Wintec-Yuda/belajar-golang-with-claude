@@ -11,8 +11,8 @@ Metode: 1 folder = 1 materi, jalankan dulu, baca kode, tanya, kerjakan tantangan
 | 02 | variabel, tipe data, konstanta, zero value | selesai | 2026-12-16 |
 | 03 | control flow: if, for, switch | selesai | 2026-12-17 |
 | 04 | function: multiple return, error sebagai nilai | selesai | 2026-12-17 |
-| 05 | slice dan map | sedang | |
-| 06 | struct dan method | belum | |
+| 05 | slice dan map | selesai | 2026-12-19 |
+| 06 | struct dan method | selesai | 2026-12-19 |
 | 07 | interface | belum | |
 | 08 | error handling: wrap, custom error | belum | |
 | 09 | pointer | belum | |
@@ -29,6 +29,8 @@ Metode: 1 folder = 1 materi, jalankan dulu, baca kode, tanya, kerjakan tantangan
 - **02 variabel & tipe:** zero value (`0`, `""`, `false`, `nil`), tiga cara deklarasi, variabel tak terpakai = error, konversi tipe harus eksplisit, `7/2` = 3 (integer), overflow wrap diam-diam, `len` string = byte (rune = karakter), `iota` untuk enum/satuan, shadowing dengan `:=` di blok baru.
 - **03 control flow:** `if` tanpa kurung (kondisi harus boolean), `if` dengan statement awal, hanya ada `for` (klasik, while, tanpa akhir, range), `switch` otomatis berhenti (`fallthrough` untuk lanjut), switch tanpa ekspresi, label untuk `break` loop bersarang, tidak ada ternary.
 - **04 function & error:** multiple return, named return, `error` sebagai return terakhir (hanya untuk function yang bisa gagal), `errors.New` / `fmt.Errorf` + `%w` / `errors.Is`, variadic, function sebagai nilai, closure, `defer` (LIFO).
+- **05 slice & map:** array disalin penuh, slice = jendela ke array (`len`/`cap`), `s = append(s, x)` wajib ditampung, `s[a:b]` berbagi memori (pakai `slices.Clone` untuk salinan), package `slices`, map dengan comma ok, urutan iterasi map acak, nil map panic saat ditulis.
+- **06 struct & method:** struct dan zero value, `NewXxx` sebagai constructor (`(*T, error)`), value receiver (salinan, baca saja) vs pointer receiver (mengubah aslinya), `range` menyalin struct, elemen map tidak bisa diubah langsung, `String()` dipanggil otomatis oleh `fmt`, embedding sebagai pengganti `extends`, struct tag untuk JSON.
 
 ## Yang masih ragu / perlu diulang
 
