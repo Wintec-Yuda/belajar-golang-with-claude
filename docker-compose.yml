@@ -2,6 +2,8 @@ services:
   go:
     build: .
     working_dir: /app
+    ports:
+      - "8080:8080"                 # hanya dipublikasikan kalau dijalankan dengan --service-ports (make serve / make dev)
     volumes:
       - .:/app                      # kode di laptop = kode di container
       - go-mod-cache:/go/pkg/mod    # cache modul supaya tidak download ulang

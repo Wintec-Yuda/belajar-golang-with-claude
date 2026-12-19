@@ -25,7 +25,7 @@ Metode fase 2 (mulai 2026-12-19): belajar lewat PROYEK REST API yang tumbuh bert
 
 | Langkah | Folder | Masalah yang dipecahkan | Konsep baru | Status |
 |---|---|---|---|---|
-| A1 | `a1-ping` | Server hidup dan menjawab | `net/http`, handler, `ListenAndServe`, Docker port | belum |
+| A1 | `a1-ping` | Server hidup dan menjawab | `net/http`, handler, `ListenAndServe`, Docker port | selesai (2026-12-20) |
 | A2 | `a2-daftar` | Menampilkan daftar todo | struct tag, `encoding/json`, header, slice | belum |
 | A3 | `a3-detail` | Ambil satu todo, kalau tidak ada 404 | routing `GET /todos/{id}`, `PathValue`, error ke status | belum |
 | A4 | `a4-tambah` | Membuat todo dari JSON | decode body, validasi, 201, 400 | belum |
@@ -65,6 +65,7 @@ Metode fase 2 (mulai 2026-12-19): belajar lewat PROYEK REST API yang tumbuh bert
 - **07 interface:** dipenuhi implisit (tanpa `implements`), polimorfisme lewat `[]Interface`, type assertion `v, ok := x.(T)` dan type switch, `error` adalah interface (`Error() string`), interface untuk menukar implementasi (asli vs palsu untuk testing), pointer receiver hanya dimiliki `*T`, interface kecil seperti `io.Writer`, interface berisi nil pointer != `nil`.
 - **08 error handling:** sentinel error, tipe error khusus, tipe pembungkus dengan `Unwrap`, `fmt.Errorf("...: %w")` menjaga rantai (`%v` memutusnya), `errors.Is` / `errors.As` / `errors.Join`, tambah konteks di tiap lapisan dan terjemahkan error di satu tempat, jangan log lalu return, `panic`/`recover` hanya untuk kondisi tak terpulihkan, jebakan typed nil (kembalikan `nil` literal).
 - **09 pointer:** `&x` / `*p` / `*T`, semua nilai disalin saat dioper, pointer menyalin alamat saja, auto-deref untuk struct, `&T{}` dan `new`, nil pointer deref = panic, `*T` sebagai nilai opsional (beda dari zero value), slice/map berisi pointer tapi `append`/reassign di dalam function tidak terlihat, `[]T` vs `[]*T` pada `range`, variabel loop per-iterasi sejak Go 1.22, pakai pointer hanya bila perlu mengubah/struct besar/opsional.
+- **A1 ping:** handler = function biasa `(w, r)` yang menulis ke `w` (tidak ada return value jadi response), status default 200 kalau `WriteHeader` tidak dipanggil, status tidak bisa diubah setelah header terkirim, `http.Error` wajib diikuti `return`, pola `"GET /ping"` (Go 1.22+) membuat `ServeMux` menjawab 404 dan 405 (+ header `Allow`) otomatis, query string lewat `r.URL.Query().Get`, `air` untuk hot reload.
 
 ## Yang masih ragu / perlu diulang
 
