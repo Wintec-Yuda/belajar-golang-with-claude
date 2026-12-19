@@ -1,7 +1,8 @@
 # Progress Belajar Golang
 
 Latar belakang: sudah bisa backend (NestJS, Node, Laravel). Fokus: backend/API di Go.
-Metode: 1 folder = 1 materi, jalankan dulu, baca kode, tanya, kerjakan tantangan, baru lanjut.
+Metode fase 1 (materi 01-09): 1 folder = 1 materi, jalankan dulu, baca kode, tanya, kerjakan tantangan.
+Metode fase 2 (mulai 2026-12-19): belajar lewat PROYEK REST API yang tumbuh bertahap. Tiap langkah = 1 folder utuh yang bisa dijalankan, 1 masalah baru, 1 konsep baru.
 
 ## Daftar materi
 
@@ -16,12 +17,42 @@ Metode: 1 folder = 1 materi, jalankan dulu, baca kode, tanya, kerjakan tantangan
 | 07 | interface | selesai | 2026-12-19 |
 | 08 | error handling: wrap, custom error | selesai | 2026-12-19 |
 | 09 | pointer | selesai | 2026-12-19 |
-| 10 | goroutine dan channel | sedang | |
-| 11 | testing | belum | |
-| 12 | HTTP server (net/http) | belum | |
-| 13 | JSON dan file | belum | |
-| 14 | database (Postgres) | belum | |
-| 15 | project akhir: REST API | belum | |
+| 10 | goroutine dan channel (versi daftar fitur) | dialihkan | dipelajari lewat kasus di Proyek A (langkah A5, A10) dan Proyek B |
+
+## Fase 2: Proyek bertahap (REST API)
+
+### Proyek A: API Todo (hanya standard library, Go 1.22+)
+
+| Langkah | Folder | Masalah yang dipecahkan | Konsep baru | Status |
+|---|---|---|---|---|
+| A1 | `a1-ping` | Server hidup dan menjawab | `net/http`, handler, `ListenAndServe`, Docker port | belum |
+| A2 | `a2-daftar` | Menampilkan daftar todo | struct tag, `encoding/json`, header, slice | belum |
+| A3 | `a3-detail` | Ambil satu todo, kalau tidak ada 404 | routing `GET /todos/{id}`, `PathValue`, error ke status | belum |
+| A4 | `a4-tambah` | Membuat todo dari JSON | decode body, validasi, 201, 400 | belum |
+| A5 | `a5-crud` | Ubah dan hapus todo, lalu server diserang banyak request | PUT/PATCH/DELETE, **data race**, `Mutex`, `make race` | belum |
+| A6 | `a6-lapisan` | Kode menumpuk di handler | pisah handler/service/repository, interface (materi 07), error terpusat (materi 08) | belum |
+| A7 | `a7-middleware` | Perlu log, recover, request ID | middleware, `context` per request | belum |
+| A8 | `a8-test` | Takut mengubah kode | `testing`, table-driven, `httptest`, repository palsu | belum |
+| A9 | `a9-postgres` | Data hilang saat server mati | `database/sql`, Postgres di docker compose, migrasi | belum |
+| A10 | `a10-siap-produksi` | Dijalankan sungguhan | config dari env, graceful shutdown (sinyal, `context`, goroutine) | belum |
+
+### Proyek B: lanjutan (dirinci setelah A selesai)
+
+- B1 autentikasi (user, hash password, JWT) dan middleware auth
+- B2 pagination, filter, dan sorting
+- B3 pekerjaan latar belakang: worker pool dan channel (mis. kirim notifikasi saat todo selesai)
+- B4 rate limit dan timeout per request (`select`, `context`)
+- B5 rapikan dan deploy (Dockerfile produksi, healthcheck)
+
+### Ritme tiap langkah
+
+1. **Skenario:** masalah apa yang kita hadapi sekarang.
+2. **Prediksi:** satu pertanyaan sebelum menjalankan.
+3. **Jalankan dan coba** (lewat `curl`, tersedia di README tiap langkah).
+4. **Baca kode:** bagian yang baru ditandai `// BARU:`, plus `PERUBAHAN.md` berisi apa saja yang beda dari langkah sebelumnya.
+5. **Rusakkan:** 2-3 eksperimen sengaja bikin error.
+6. **Tugas kecil:** tambah sesuatu sendiri (mis. field `prioritas`).
+7. **Cek paham:** jelaskan dengan kata sendiri, lalu dicatat dan lanjut.
 
 ## Yang sudah paham
 
@@ -37,7 +68,7 @@ Metode: 1 folder = 1 materi, jalankan dulu, baca kode, tanya, kerjakan tantangan
 
 ## Yang masih ragu / perlu diulang
 
-(diisi saat ada konsep yang belum nempel)
+- **Goroutine, channel, `select`, `context` (materi 10):** belum nempel kalau dipelajari sebagai daftar fitur. Dipelajari ulang lewat kasus nyata di Proyek A (A5: data race di server, A10: graceful shutdown) dan Proyek B (B3, B4). Folder `10-goroutine-channel` tetap ada sebagai bahan rujukan.
 
 ## Catatan tanya-jawab penting
 
