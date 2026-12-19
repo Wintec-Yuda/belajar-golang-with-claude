@@ -28,7 +28,7 @@ Metode fase 2 (mulai 2026-12-19): belajar lewat PROYEK REST API yang tumbuh bert
 | A1 | `a1-ping` | Server hidup dan menjawab | `net/http`, handler, `ListenAndServe`, Docker port | selesai (2026-12-20) |
 | A2 | `a2-daftar` | Menampilkan daftar todo | struct tag, `encoding/json`, header, slice | selesai (2026-12-20) |
 | A3 | `a3-detail` | Ambil satu todo, kalau tidak ada 404 | routing `GET /todos/{id}`, `PathValue`, error ke status | selesai (2026-12-20) |
-| A4 | `a4-tambah` | Membuat todo dari JSON | decode body, validasi, 201, 400 | belum |
+| A4 | `a4-tambah` | Membuat todo dari JSON | decode body, validasi, 201, 400 | selesai (2026-12-20) |
 | A5 | `a5-crud` | Ubah dan hapus todo, lalu server diserang banyak request | PUT/PATCH/DELETE, **data race**, `Mutex`, `make race` | belum |
 | A6 | `a6-lapisan` | Kode menumpuk di handler | pisah handler/service/repository, interface (materi 07), error terpusat (materi 08) | belum |
 | A7 | `a7-middleware` | Perlu log, recover, request ID | middleware, `context` per request | belum |
@@ -47,7 +47,7 @@ Metode fase 2 (mulai 2026-12-19): belajar lewat PROYEK REST API yang tumbuh bert
 ### Ritme tiap langkah
 
 1. **Skenario:** masalah apa yang kita hadapi sekarang.
-2. **Prediksi:** satu pertanyaan sebelum menjalankan.
+2. ~~Prediksi~~ (dihapus sejak A4 atas permintaan; bertanya langsung kalau bingung).
 3. **Jalankan dan coba** (lewat `curl`, tersedia di README tiap langkah).
 4. **Baca kode:** bagian yang baru ditandai `// BARU:`, plus `PERUBAHAN.md` berisi apa saja yang beda dari langkah sebelumnya.
 5. **Rusakkan:** 2-3 eksperimen sengaja bikin error.
@@ -68,6 +68,7 @@ Metode fase 2 (mulai 2026-12-19): belajar lewat PROYEK REST API yang tumbuh bert
 - **A1 ping:** handler = function biasa `(w, r)` yang menulis ke `w` (tidak ada return value jadi response), status default 200 kalau `WriteHeader` tidak dipanggil, status tidak bisa diubah setelah header terkirim, `http.Error` wajib diikuti `return`, pola `"GET /ping"` (Go 1.22+) membuat `ServeMux` menjawab 404 dan 405 (+ header `Allow`) otomatis, query string lewat `r.URL.Query().Get`, `air` untuk hot reload.
 - **A2 daftar:** struct tag `json:"nama"` menentukan nama field di JSON, field huruf kecil (unexported) hilang diam-diam dari JSON, `json.NewEncoder(w).Encode(x)`, `Content-Type: application/json` harus diset sebelum menulis body (kalau tidak, Go menebak `text/plain`), slice `nil` jadi `null` sedangkan `[]T{}` jadi `[]`.
 - **A3 detail:** pola `"GET /todos/{id}"`, `r.PathValue("id")` selalu string, `strconv.Atoi` mengembalikan `(int, error)`, 400 (bentuk request salah) vs 404 (bentuk benar, data tidak ada), 404 dari `ServeMux` berbentuk `text/plain` sedangkan 404 buatan sendiri JSON (akan diseragamkan di A7), helper `kirimJSON`/`kirimError` dengan urutan header -> status -> body.
+- **A4 tambah:** `json.NewDecoder(r.Body).Decode(&input)` (perlu `&` agar variabel terisi), struct input terpisah dari model (klien tidak menentukan `id`/`selesai`), validasi manual (`strings.TrimSpace`), 201 Created + header `Location`, id dibuat server, `append` wajib ditampung. Data hilang saat server restart (masih di memori), dan akses bersamaan belum aman (bahan A5).
 
 ## Yang masih ragu / perlu diulang
 
