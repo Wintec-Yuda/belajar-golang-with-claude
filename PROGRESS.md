@@ -15,8 +15,8 @@ Metode: 1 folder = 1 materi, jalankan dulu, baca kode, tanya, kerjakan tantangan
 | 06 | struct dan method | selesai | 2026-12-19 |
 | 07 | interface | selesai | 2026-12-19 |
 | 08 | error handling: wrap, custom error | selesai | 2026-12-19 |
-| 09 | pointer | belum | |
-| 10 | goroutine dan channel | belum | |
+| 09 | pointer | selesai | 2026-12-19 |
+| 10 | goroutine dan channel | sedang | |
 | 11 | testing | belum | |
 | 12 | HTTP server (net/http) | belum | |
 | 13 | JSON dan file | belum | |
@@ -33,6 +33,7 @@ Metode: 1 folder = 1 materi, jalankan dulu, baca kode, tanya, kerjakan tantangan
 - **06 struct & method:** struct dan zero value, `NewXxx` sebagai constructor (`(*T, error)`), value receiver (salinan, baca saja) vs pointer receiver (mengubah aslinya), `range` menyalin struct, elemen map tidak bisa diubah langsung, `String()` dipanggil otomatis oleh `fmt`, embedding sebagai pengganti `extends`, struct tag untuk JSON.
 - **07 interface:** dipenuhi implisit (tanpa `implements`), polimorfisme lewat `[]Interface`, type assertion `v, ok := x.(T)` dan type switch, `error` adalah interface (`Error() string`), interface untuk menukar implementasi (asli vs palsu untuk testing), pointer receiver hanya dimiliki `*T`, interface kecil seperti `io.Writer`, interface berisi nil pointer != `nil`.
 - **08 error handling:** sentinel error, tipe error khusus, tipe pembungkus dengan `Unwrap`, `fmt.Errorf("...: %w")` menjaga rantai (`%v` memutusnya), `errors.Is` / `errors.As` / `errors.Join`, tambah konteks di tiap lapisan dan terjemahkan error di satu tempat, jangan log lalu return, `panic`/`recover` hanya untuk kondisi tak terpulihkan, jebakan typed nil (kembalikan `nil` literal).
+- **09 pointer:** `&x` / `*p` / `*T`, semua nilai disalin saat dioper, pointer menyalin alamat saja, auto-deref untuk struct, `&T{}` dan `new`, nil pointer deref = panic, `*T` sebagai nilai opsional (beda dari zero value), slice/map berisi pointer tapi `append`/reassign di dalam function tidak terlihat, `[]T` vs `[]*T` pada `range`, variabel loop per-iterasi sejak Go 1.22, pakai pointer hanya bila perlu mengubah/struct besar/opsional.
 
 ## Yang masih ragu / perlu diulang
 
