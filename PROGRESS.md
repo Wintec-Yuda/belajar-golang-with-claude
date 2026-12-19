@@ -26,7 +26,7 @@ Metode fase 2 (mulai 2026-12-19): belajar lewat PROYEK REST API yang tumbuh bert
 | Langkah | Folder | Masalah yang dipecahkan | Konsep baru | Status |
 |---|---|---|---|---|
 | A1 | `a1-ping` | Server hidup dan menjawab | `net/http`, handler, `ListenAndServe`, Docker port | selesai (2026-12-20) |
-| A2 | `a2-daftar` | Menampilkan daftar todo | struct tag, `encoding/json`, header, slice | belum |
+| A2 | `a2-daftar` | Menampilkan daftar todo | struct tag, `encoding/json`, header, slice | selesai (2026-12-20) |
 | A3 | `a3-detail` | Ambil satu todo, kalau tidak ada 404 | routing `GET /todos/{id}`, `PathValue`, error ke status | belum |
 | A4 | `a4-tambah` | Membuat todo dari JSON | decode body, validasi, 201, 400 | belum |
 | A5 | `a5-crud` | Ubah dan hapus todo, lalu server diserang banyak request | PUT/PATCH/DELETE, **data race**, `Mutex`, `make race` | belum |
@@ -66,6 +66,7 @@ Metode fase 2 (mulai 2026-12-19): belajar lewat PROYEK REST API yang tumbuh bert
 - **08 error handling:** sentinel error, tipe error khusus, tipe pembungkus dengan `Unwrap`, `fmt.Errorf("...: %w")` menjaga rantai (`%v` memutusnya), `errors.Is` / `errors.As` / `errors.Join`, tambah konteks di tiap lapisan dan terjemahkan error di satu tempat, jangan log lalu return, `panic`/`recover` hanya untuk kondisi tak terpulihkan, jebakan typed nil (kembalikan `nil` literal).
 - **09 pointer:** `&x` / `*p` / `*T`, semua nilai disalin saat dioper, pointer menyalin alamat saja, auto-deref untuk struct, `&T{}` dan `new`, nil pointer deref = panic, `*T` sebagai nilai opsional (beda dari zero value), slice/map berisi pointer tapi `append`/reassign di dalam function tidak terlihat, `[]T` vs `[]*T` pada `range`, variabel loop per-iterasi sejak Go 1.22, pakai pointer hanya bila perlu mengubah/struct besar/opsional.
 - **A1 ping:** handler = function biasa `(w, r)` yang menulis ke `w` (tidak ada return value jadi response), status default 200 kalau `WriteHeader` tidak dipanggil, status tidak bisa diubah setelah header terkirim, `http.Error` wajib diikuti `return`, pola `"GET /ping"` (Go 1.22+) membuat `ServeMux` menjawab 404 dan 405 (+ header `Allow`) otomatis, query string lewat `r.URL.Query().Get`, `air` untuk hot reload.
+- **A2 daftar:** struct tag `json:"nama"` menentukan nama field di JSON, field huruf kecil (unexported) hilang diam-diam dari JSON, `json.NewEncoder(w).Encode(x)`, `Content-Type: application/json` harus diset sebelum menulis body (kalau tidak, Go menebak `text/plain`), slice `nil` jadi `null` sedangkan `[]T{}` jadi `[]`.
 
 ## Yang masih ragu / perlu diulang
 
