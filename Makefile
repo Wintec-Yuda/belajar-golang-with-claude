@@ -5,6 +5,7 @@
 #   make dev p=a1-ping                   server + restart otomatis saat kode disimpan
 #   make race p=10-goroutine-channel     jalankan dengan race detector
 #   make test p=01-hello                 jalankan test
+#   make serve-race p=a5-crud            server + race detector (port 8080 terbuka)
 #   make vet                             cek kode (static analysis)
 #   make fmt                             rapikan format kode
 #   make sh                              masuk shell di container
@@ -25,6 +26,9 @@ dev:
 race:
 	$(DC) go run -race ./$(p) $(a)
 
+serve-race:
+	$(DCP) go run -race ./$(p) $(a)
+
 test:
 	$(DC) go test -v ./$(p)/...
 
@@ -40,4 +44,4 @@ sh:
 build:
 	docker compose build
 
-.PHONY: run serve dev race test vet fmt sh build
+.PHONY: run serve dev race serve-race test vet fmt sh build
