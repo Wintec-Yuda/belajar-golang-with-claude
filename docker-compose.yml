@@ -7,8 +7,30 @@ services:
     volumes:
       - .:/app                      # kode di laptop = kode di container
       - go-mod-cache:/go/pkg/mod    # cache modul supaya tidak download ulang
+    environment:
+      # Alamat database. Host "db" = nama service di bawah (compose membuat DNS-nya).
+      # Hanya untuk belajar di laptop; kredensial sungguhan tidak boleh ditulis di file seperti ini.
+      DATABASE_URL: postgres://belajar:belajar@db:5432/belajar?sslmode=disable
+      TEST_DATABASE_URL: postgres://belajar:belajar@db:5432/belajar_test?sslmode=disable
     tty: true
     stdin_open: true
 
+  # Dijalankan terpisah lewat `make db`, jadi materi lain tidak ikut menyalakannya.
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: belajar
+      POSTGRES_PASSWORD: belajar
+      POSTGRES_DB: belajar
+    volumes:
+      - pg-data:/var/lib/postgresql/data       # data bertahan walau container dimatikan
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U belajar -d belajar"]
+      interval: 2s
+      timeout: 3s
+      retries: 15
+
 volumes:
   go-mod-cache:
+  pg-data:

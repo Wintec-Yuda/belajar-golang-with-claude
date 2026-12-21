@@ -6,6 +6,10 @@
 #   make race p=10-goroutine-channel     jalankan dengan race detector
 #   make test p=a8-test a="-race -cover"  jalankan test (a = opsi tambahan, boleh kosong)
 #   make serve-race p=a5-crud            server + race detector (port 8080 terbuka)
+#   make db                              nyalakan Postgres (tunggu sampai siap)
+#   make db-down                         matikan Postgres (data tetap ada)
+#   make db-reset                        matikan DAN hapus data Postgres (cache modul Go aman)
+#   make psql                            masuk ke konsol SQL (psql)
 #   make vet                             cek kode (static analysis)
 #   make fmt                             rapikan format kode
 #   make sh                              masuk shell di container
@@ -32,6 +36,19 @@ serve-race:
 test:
 	$(DC) go test -v $(a) ./$(p)/...
 
+db:
+	docker compose up -d --wait db
+
+db-down:
+	docker compose stop db
+
+db-reset:
+	docker compose rm -sf db
+	docker volume rm -f golang_pg-data
+
+psql:
+	docker compose exec db psql -U belajar belajar
+
 vet:
 	$(DC) go vet ./...
 
@@ -44,4 +61,4 @@ sh:
 build:
 	docker compose build
 
-.PHONY: run serve dev race serve-race test vet fmt sh build
+.PHONY: run serve dev race serve-race db db-down db-reset psql test vet fmt sh build
