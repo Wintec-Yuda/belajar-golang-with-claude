@@ -1,0 +1,67 @@
+// Package config: semua pengaturan dibaca dari environment, divalidasi sekali saat start.
+package config
+
+import (
+	"errors"
+	"fmt"
+	"log/slog"
+	"os"
+	"strconv"
+	"time"
+)
+
+type Config struct {
+	Port            int
+	DatabaseURL     string
+	DBMaxConns      int
+	RequestTimeout  time.Duration
+	ShutdownTimeout time.Duration
+	LogLevel        slog.Level
+}
+
+func Load() (Config, error) {
+	var errs []error
+	c := Config{
+		DatabaseURL:     os.Getenv("DATABASE_URL"),
+		Port:            angka("PORT", 8080, 1, 65535, &errs),
+		DBMaxConns:      angka("DB_MAX_CONNS", 10, 1, 1000, &errs),
+		RequestTimeout:  durasi("REQUEST_TIMEOUT", 5*time.Second, &errs),
+		ShutdownTimeout: durasi("SHUTDOWN_TIMEOUT", 10*time.Second, &errs),
+		LogLevel:        slog.LevelInfo,
+	}
+	if c.DatabaseURL == "" {
+		errs = append(errs, errors.New("DATABASE_URL wajib diisi"))
+	}
+	if v := os.Getenv("LOG_LEVEL"); v != "" {
+		if err := c.LogLevel.UnmarshalText([]byte(v)); err != nil {
+			errs = append(errs, fmt.Errorf("LOG_LEVEL %q tidak dikenal (debug|info|warn|error)", v))
+		}
+	}
+	return c, errors.Join(errs...)
+}
+
+func angka(kunci string, bawaan, min, maks int, errs *[]error) int {
+	v := os.Getenv(kunci)
+	if v == "" {
+		return bawaan
+	}
+	n, err := strconv.Atoi(v)
+	if err != nil || n < min || n > maks {
+		*errs = append(*errs, fmt.Errorf("%s %q harus angka %d-%d", kunci, v, min, maks))
+		return bawaan
+	}
+	return n
+}
+
+func durasi(kunci string, bawaan time.Duration, errs *[]error) time.Duration {
+	v := os.Getenv(kunci)
+	if v == "" {
+		return bawaan
+	}
+	d, err := time.ParseDuration(v)
+	if err != nil || d <= 0 {
+		*errs = append(*errs, fmt.Errorf("%s %q tidak valid (contoh: 5s)", kunci, v))
+		return bawaan
+	}
+	return d
+}

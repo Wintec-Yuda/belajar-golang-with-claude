@@ -1,4 +1,4 @@
-FROM golang:1.24
+FROM golang:1.26
 
 # air = hot reload untuk server (restart otomatis saat kode disimpan).
 # Versi dipatok: air terbaru butuh Go >= 1.26, sedangkan image ini Go 1.24.
