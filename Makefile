@@ -4,7 +4,7 @@
 #   make serve p=a1-ping                 jalankan server di http://localhost:8080
 #   make dev p=a1-ping                   server + restart otomatis saat kode disimpan
 #   make race p=10-goroutine-channel     jalankan dengan race detector
-#   make test p=01-hello                 jalankan test
+#   make test p=a8-test a="-race -cover"  jalankan test (a = opsi tambahan, boleh kosong)
 #   make serve-race p=a5-crud            server + race detector (port 8080 terbuka)
 #   make vet                             cek kode (static analysis)
 #   make fmt                             rapikan format kode
@@ -30,7 +30,7 @@ serve-race:
 	$(DCP) go run -race ./$(p) $(a)
 
 test:
-	$(DC) go test -v ./$(p)/...
+	$(DC) go test -v $(a) ./$(p)/...
 
 vet:
 	$(DC) go vet ./...
