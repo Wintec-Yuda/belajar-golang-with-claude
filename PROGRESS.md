@@ -41,7 +41,7 @@ Metode fase 2 (mulai 2026-12-19): belajar lewat PROYEK REST API yang tumbuh bert
 - B1 `b1-auth` autentikasi (user, hash password, JWT) dan middleware auth: **selesai (2026-12-24)**
 - B2 `b2-query` pagination, pencarian, sorting, total data: **selesai (2026-12-24)**
 - B3 `b3-worker` worker pool dan channel untuk pekerjaan latar belakang (email selamat datang): **selesai (2026-12-24)**
-- B4 rate limit dan timeout per request (`select`, `context`)
+- B4 `b4-limit` rate limit (umum dan login) serta lapisan timeout: **selesai (2026-12-24)**
 - B5 rapikan dan deploy (Dockerfile produksi, healthcheck)
 
 ### Ritme tiap langkah
@@ -79,6 +79,7 @@ Metode fase 2 (mulai 2026-12-19): belajar lewat PROYEK REST API yang tumbuh bert
 - **B1 auth:** bcrypt (hash satu arah, ber-salt, password tidak disimpan), JWT HS256 (bisa dibaca, tidak bisa diubah; algoritma dikunci, wajib `exp`), middleware login dipasang per route dengan `protect(h.list)` (`auth.Require(tokens)` dirakit di `main`), userID lewat context, semua query menyaring `user_id` (todo orang lain = 404), login salah = pesan sama, `json:"-"`, `JWT_SECRET` min 32 byte. Belum ada rate limit, refresh token, logout.
 - **B2 query:** alur handler (ubah teks URL) -> service (aturan) -> repository (SQL) lalu hasil naik lagi, sorting pakai allowlist karena nama kolom tidak bisa lewat placeholder, `ORDER BY kolom, id` agar halaman stabil, escape `%`/`_` untuk `ILIKE`, total butuh query `count(*)` terpisah karena `LIMIT` hanya mengembalikan satu halaman (`count(*) OVER()` hilang bila halaman kosong), migrasi baru = file baru bernomor, batas `offset` besar (alternatif keyset).
 - **B3 worker:** goroutine = jalur kerja bersamaan, worker = goroutine yang mengambil tugas berulang dari channel; request biasa tidak perlu pool (net/http sudah goroutine per request), pool untuk pekerjaan yang tidak perlu ditunggu user / harus dibatasi; `for range ch`, `close`, `select`+`default` (antrean penuh), `WaitGroup`, `recover` di pekerja, context sendiri (bukan `r.Context()`), shutdown berurutan HTTP -> antrean -> database. Antrean di memori hilang saat crash (tugas penting: simpan di database/Redis/broker).
+- **B4 limit:** token bucket (`x/time/rate`), satu ember per IP di map + mutex, batas umum dan batas ketat login/register (`limit(h.login)`), 429 + `Retry-After`, `X-Forwarded-For` tidak dipercaya, sweeper = satu goroutine + ticker, lapisan timeout (server, request, database, job, shutdown). Mutex hanya membuat antre bagian yang dikunci (isi sesingkat mungkin); `defer` = beres-beres saat function selesai dengan cara apa pun (return atau panic), `recover` untuk menghentikan panic.
 
 ## Yang masih ragu / perlu diulang
 
