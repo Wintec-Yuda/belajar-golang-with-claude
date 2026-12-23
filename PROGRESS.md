@@ -38,7 +38,7 @@ Metode fase 2 (mulai 2026-12-19): belajar lewat PROYEK REST API yang tumbuh bert
 
 ### Proyek B: lanjutan (dirinci setelah A selesai)
 
-- B1 autentikasi (user, hash password, JWT) dan middleware auth
+- B1 `b1-auth` autentikasi (user, hash password, JWT) dan middleware auth: **selesai (2026-12-24)**
 - B2 pagination, filter, dan sorting
 - B3 pekerjaan latar belakang: worker pool dan channel (mis. kirim notifikasi saat todo selesai)
 - B4 rate limit dan timeout per request (`select`, `context`)
@@ -76,6 +76,7 @@ Metode fase 2 (mulai 2026-12-19): belajar lewat PROYEK REST API yang tumbuh bert
 - **A9 postgres:** Postgres di Docker Compose (`make db`, `make psql`, `make db-reset`), driver `pgx/v5` (pin v5.8.0 karena versi baru butuh Go 1.25), `pgxpool` = pool koneksi aman untuk banyak goroutine (tidak perlu Mutex), `Query`/`QueryRow`/`Exec`, `Scan(&...)`, placeholder `$1` (cegah SQL injection), `RETURNING`, `pgx.ErrNoRows` diterjemahkan jadi `ErrNotFound` di Store, `defer rows.Close()` + `rows.Err()`, daftar kosong `[]` bukan `null`, tanpa `ORDER BY` urutan tidak terjamin. Interface `Store` berubah karena kebutuhan nyata (tambah `ctx` dan `error`; memori tidak bisa gagal, database bisa). Interface hanya dibuat saat ada banyak implementasi (Store ya; Service/Handler belum), didefinisikan di sisi pemakai, "accept interfaces, return structs". `context.Context`: sinyal batal/timeout + nilai per request, parameter pertama, dioper handler(`r.Context()`) -> service -> store -> query, jangan diputus dengan `context.Background()`, `defer cancel()`, hanya untuk function yang I/O/bisa lama. Unit test (fakeStore) vs integration test (database sungguhan, `t.Skip` bila tak ada). Server tetap hidup dan pulih sendiri saat database mati sementara (500 generik, detail di log).
 - **A10 siap produksi:** konfigurasi dari environment (package `config`, fail fast, `errors.Join`), `signal.NotifyContext`, graceful shutdown (`Serve` di goroutine, channel, `select`, `srv.Shutdown` dengan context dari `Background()`), 4 timeout `http.Server`, `/healthz` vs `/readyz`, `atomic.Bool`, `main` memanggil `run()` agar `defer` jalan, `go run` tidak meneruskan sinyal `docker kill`.
 - **A bonus (`a-bonus`, CRUD siap produksi):** `cmd/` + `internal/`, `/v1`, format response seragam, pagination berbatas, PUT vs PATCH (pointer), UPDATE atomik `COALESCE`, batas body + `DisallowUnknownFields`, migrasi tertanam (`go:embed`) + advisory lock, `log/slog`, timeout per request, Dockerfile multi-stage distroless, `govulncheck`. Belum ada auth/rate limit/TLS (Proyek B). Saat membuatnya Go dinaikkan 1.24 -> 1.26 (image) dan `pgx` -> v5.9.2 karena `govulncheck` menemukan celah (catatan pin v5.8.0 di A9 sudah tidak berlaku).
+- **B1 auth:** bcrypt (hash satu arah, ber-salt, password tidak disimpan), JWT HS256 (bisa dibaca, tidak bisa diubah; algoritma dikunci, wajib `exp`), middleware login dipasang per route dengan `protect(h.list)` (`auth.Require(tokens)` dirakit di `main`), userID lewat context, semua query menyaring `user_id` (todo orang lain = 404), login salah = pesan sama, `json:"-"`, `JWT_SECRET` min 32 byte. Belum ada rate limit, refresh token, logout.
 
 ## Yang masih ragu / perlu diulang
 

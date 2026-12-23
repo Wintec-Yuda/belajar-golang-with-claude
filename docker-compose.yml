@@ -11,6 +11,8 @@ services:
       # Alamat database. Host "db" = nama service di bawah (compose membuat DNS-nya).
       # Hanya untuk belajar di laptop; kredensial sungguhan tidak boleh ditulis di file seperti ini.
       DATABASE_URL: postgres://belajar:belajar@db:5432/belajar?sslmode=disable
+      # Hanya untuk belajar. Di produksi: acak (openssl rand -base64 48) dan dari secret manager.
+      JWT_SECRET: dev-saja-ganti-di-produksi-min-32-byte
       TEST_DATABASE_URL: postgres://belajar:belajar@db:5432/belajar_test?sslmode=disable
     tty: true
     stdin_open: true
