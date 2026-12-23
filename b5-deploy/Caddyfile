@@ -1,0 +1,5 @@
+# Caddy mengurus HTTPS. DOMAIN=localhost -> sertifikat buatan sendiri (lokal).
+# Domain asli yang mengarah ke server + port 80/443 -> sertifikat Let's Encrypt otomatis.
+{$DOMAIN} {
+	reverse_proxy api:8080
+}

@@ -1,0 +1,34 @@
+# CI: setiap push, GitHub menjalankan pemeriksaan yang sama dengan di laptop.
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      db:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: ci-saja
+          POSTGRES_DB: belajar_test
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd pg_isready --health-interval 5s --health-retries 10
+    env:
+      TEST_DATABASE_URL: postgres://postgres:ci-saja@localhost:5432/belajar_test?sslmode=disable
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-go@v6
+        with:
+          go-version: "1.26"
+      - run: test -z "$(gofmt -l b5-deploy)"
+      - run: go vet ./b5-deploy/...
+      - run: go test -race -count=1 ./b5-deploy/...
+      - run: go run golang.org/x/vuln/cmd/govulncheck@latest ./b5-deploy/...
+      - run: docker build -f b5-deploy/Dockerfile -t b5-api .

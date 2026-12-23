@@ -62,3 +62,19 @@ build:
 	docker compose build
 
 .PHONY: run serve dev race serve-race db db-down db-reset psql test vet fmt sh build
+
+# B5: jalankan susunan produksi (caddy + api + db)
+B5 = docker compose -f b5-deploy/compose.yml --env-file b5-deploy/.env
+
+deploy:
+	sh b5-deploy/env.sh
+	VERSION=$$(git rev-parse --short HEAD) $(B5) up -d --build --wait
+
+deploy-logs:
+	$(B5) logs -f api
+
+deploy-ps:
+	$(B5) ps
+
+deploy-down:
+	$(B5) down

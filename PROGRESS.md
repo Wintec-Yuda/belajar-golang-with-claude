@@ -42,7 +42,7 @@ Metode fase 2 (mulai 2026-12-19): belajar lewat PROYEK REST API yang tumbuh bert
 - B2 `b2-query` pagination, pencarian, sorting, total data: **selesai (2026-12-24)**
 - B3 `b3-worker` worker pool dan channel untuk pekerjaan latar belakang (email selamat datang): **selesai (2026-12-24)**
 - B4 `b4-limit` rate limit (umum dan login) serta lapisan timeout: **selesai (2026-12-24)**
-- B5 rapikan dan deploy (Dockerfile produksi, healthcheck)
+- B5 `b5-deploy` deploy: image produksi, compose + HTTPS (Caddy), healthcheck, rahasia, CI: **selesai (2026-12-24)**
 
 ### Ritme tiap langkah
 
@@ -80,6 +80,7 @@ Metode fase 2 (mulai 2026-12-19): belajar lewat PROYEK REST API yang tumbuh bert
 - **B2 query:** alur handler (ubah teks URL) -> service (aturan) -> repository (SQL) lalu hasil naik lagi, sorting pakai allowlist karena nama kolom tidak bisa lewat placeholder, `ORDER BY kolom, id` agar halaman stabil, escape `%`/`_` untuk `ILIKE`, total butuh query `count(*)` terpisah karena `LIMIT` hanya mengembalikan satu halaman (`count(*) OVER()` hilang bila halaman kosong), migrasi baru = file baru bernomor, batas `offset` besar (alternatif keyset).
 - **B3 worker:** goroutine = jalur kerja bersamaan, worker = goroutine yang mengambil tugas berulang dari channel; request biasa tidak perlu pool (net/http sudah goroutine per request), pool untuk pekerjaan yang tidak perlu ditunggu user / harus dibatasi; `for range ch`, `close`, `select`+`default` (antrean penuh), `WaitGroup`, `recover` di pekerja, context sendiri (bukan `r.Context()`), shutdown berurutan HTTP -> antrean -> database. Antrean di memori hilang saat crash (tugas penting: simpan di database/Redis/broker).
 - **B4 limit:** token bucket (`x/time/rate`), satu ember per IP di map + mutex, batas umum dan batas ketat login/register (`limit(h.login)`), 429 + `Retry-After`, `X-Forwarded-For` tidak dipercaya, sweeper = satu goroutine + ticker, lapisan timeout (server, request, database, job, shutdown). Mutex hanya membuat antre bagian yang dikunci (isi sesingkat mungkin); `defer` = beres-beres saat function selesai dengan cara apa pun (return atau panic), `recover` untuk menghentikan panic.
+- **B5 deploy:** multi-stage + distroless (~20 MB), versi lewat `-ldflags -X`, `/api healthcheck`, compose caddy -> api -> db (hanya caddy berport), rahasia di `.env` (tidak di-commit), `restart` + `stop_grace_period`, `TRUST_PROXY` untuk IP di belakang proxy, CI GitHub Actions. Belum: server asli, backup otomatis, monitoring.
 
 ## Yang masih ragu / perlu diulang
 

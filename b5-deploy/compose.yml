@@ -1,0 +1,59 @@
+# Susunan seperti produksi. Internet -> caddy (HTTPS) -> api -> db.
+# Jalankan dari ROOT repo:  make deploy
+name: b5
+
+services:
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    environment:
+      DOMAIN: ${DOMAIN:-localhost}
+    ports:
+      - "${HTTP_PORT:-8088}:80"
+      - "${HTTPS_PORT:-8443}:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data   # sertifikat disimpan di sini
+    depends_on:
+      api:
+        condition: service_healthy
+
+  api:
+    build:
+      context: ..
+      dockerfile: b5-deploy/Dockerfile
+      args:
+        VERSION: ${VERSION:-dev}
+    restart: unless-stopped       # BARU: hidup lagi kalau crash atau server reboot
+    stop_grace_period: 30s        # BARU: beri waktu graceful shutdown sebelum dipaksa mati
+    # Sengaja TANPA "ports": api hanya bisa dicapai lewat caddy.
+    environment:
+      DATABASE_URL: postgres://app:${DB_PASSWORD:?isi di .env}@db:5432/app?sslmode=disable
+      JWT_SECRET: ${JWT_SECRET:?isi di .env}
+      SHUTDOWN_TIMEOUT: 10s       # dipakai dua kali (HTTP lalu antrean), < stop_grace_period
+      TRUST_PROXY: "true"         # IP klien diambil dari header yang ditulis caddy
+    read_only: true               # BARU: isi container tidak bisa diubah
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: postgres:17
+    restart: unless-stopped
+    # Sengaja TANPA "ports": database tidak terbuka ke luar.
+    environment:
+      POSTGRES_USER: app
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?isi di .env}
+      POSTGRES_DB: app
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U app -d app"]
+      interval: 5s
+      retries: 10
+
+volumes:
+  db-data:
+  caddy-data:

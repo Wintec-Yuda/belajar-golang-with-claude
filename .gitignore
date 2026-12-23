@@ -2,3 +2,6 @@ tmp/
 *.exe
 *.test
 .DS_Store
+
+# rahasia: jangan pernah di-commit
+.env
