@@ -39,7 +39,7 @@ Metode fase 2 (mulai 2026-12-19): belajar lewat PROYEK REST API yang tumbuh bert
 ### Proyek B: lanjutan (dirinci setelah A selesai)
 
 - B1 `b1-auth` autentikasi (user, hash password, JWT) dan middleware auth: **selesai (2026-12-24)**
-- B2 pagination, filter, dan sorting
+- B2 `b2-query` pagination, pencarian, sorting, total data: **selesai (2026-12-24)**
 - B3 pekerjaan latar belakang: worker pool dan channel (mis. kirim notifikasi saat todo selesai)
 - B4 rate limit dan timeout per request (`select`, `context`)
 - B5 rapikan dan deploy (Dockerfile produksi, healthcheck)
@@ -77,6 +77,7 @@ Metode fase 2 (mulai 2026-12-19): belajar lewat PROYEK REST API yang tumbuh bert
 - **A10 siap produksi:** konfigurasi dari environment (package `config`, fail fast, `errors.Join`), `signal.NotifyContext`, graceful shutdown (`Serve` di goroutine, channel, `select`, `srv.Shutdown` dengan context dari `Background()`), 4 timeout `http.Server`, `/healthz` vs `/readyz`, `atomic.Bool`, `main` memanggil `run()` agar `defer` jalan, `go run` tidak meneruskan sinyal `docker kill`.
 - **A bonus (`a-bonus`, CRUD siap produksi):** `cmd/` + `internal/`, `/v1`, format response seragam, pagination berbatas, PUT vs PATCH (pointer), UPDATE atomik `COALESCE`, batas body + `DisallowUnknownFields`, migrasi tertanam (`go:embed`) + advisory lock, `log/slog`, timeout per request, Dockerfile multi-stage distroless, `govulncheck`. Belum ada auth/rate limit/TLS (Proyek B). Saat membuatnya Go dinaikkan 1.24 -> 1.26 (image) dan `pgx` -> v5.9.2 karena `govulncheck` menemukan celah (catatan pin v5.8.0 di A9 sudah tidak berlaku).
 - **B1 auth:** bcrypt (hash satu arah, ber-salt, password tidak disimpan), JWT HS256 (bisa dibaca, tidak bisa diubah; algoritma dikunci, wajib `exp`), middleware login dipasang per route dengan `protect(h.list)` (`auth.Require(tokens)` dirakit di `main`), userID lewat context, semua query menyaring `user_id` (todo orang lain = 404), login salah = pesan sama, `json:"-"`, `JWT_SECRET` min 32 byte. Belum ada rate limit, refresh token, logout.
+- **B2 query:** alur handler (ubah teks URL) -> service (aturan) -> repository (SQL) lalu hasil naik lagi, sorting pakai allowlist karena nama kolom tidak bisa lewat placeholder, `ORDER BY kolom, id` agar halaman stabil, escape `%`/`_` untuk `ILIKE`, total butuh query `count(*)` terpisah karena `LIMIT` hanya mengembalikan satu halaman (`count(*) OVER()` hilang bila halaman kosong), migrasi baru = file baru bernomor, batas `offset` besar (alternatif keyset).
 
 ## Yang masih ragu / perlu diulang
 
